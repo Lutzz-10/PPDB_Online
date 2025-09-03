@@ -1,0 +1,121 @@
+\# Desain Aplikasi PPDB Online SMP Negeri 2 Mandiraja
+
+## Gambaran Umum Sistem
+Aplikasi Penerimaan Peserta Didik Baru (PPDB) Online untuk SMP Negeri 2 Mandiraja dengan database bernama `ppdbonline`. Sistem terdiri dari tiga bagian utama: frontend untuk calon siswa, backend untuk admin, dan halaman pengumuman.
+
+## Struktur Database (Konseptual)
+
+### Tabel-tabel utama:
+1. **siswa** - Menyimpan data calon siswa
+2. **admin** - Mengelola akses administrator
+3. **jalur_pendaftaran** - Jenis jalur pendaftaran (Prestasi Akademik, Non-Akademik, Afirmasi)
+4. **dokumen** - Menyimpan dokumen pendukung (scan KIP, sertifikat, dll)
+5. **pengumuman** - Hasil seleksi PPDB
+
+## Fitur Frontend (Untuk Calon Siswa)
+
+### 1. Halaman Utama
+- Informasi tentang PPDB SMP Negeri 2 Mandiraja
+- Jadwal pendaftaran dan pengumuman
+- Link untuk pendaftaran dan pengumuman
+
+### 2. Proses Pendaftaran
+- Form registrasi akun calon siswa
+- Form pengisian data pribadi:
+  - Nama lengkap, tempat/tanggal lahir
+  - NISN, asal sekolah
+  - Alamat, kontak orang tua
+- Pemilihan jalur pendaftaran:
+  - **Prestasi Akademik**: Input nilai rapor (semester 1-5)
+  - **Prestasi Non-Akademik**: Input prestasi/lomba (unggah sertifikat)
+  - **Afirmasi**: Input nomor KIP dan unggah scan kartu
+- Upload dokumen pendukung:
+  - Foto, akta kelahiran, kartu keluarga
+  - Rapor, sertifikat prestasi (jika ada)
+  - KIP (untuk jalur afirmasi)
+- Preview data sebelum submit
+- Cetak bukti pendaftaran dengan nomor pendaftaran unik
+
+### 3. Halaman Login Siswa
+- Melihat status pendaftaran
+- Melengkapi data jika belum lengkap
+- Mengedit data sebelum masa pendaftaran berakhir
+
+## Fitur Backend (Untuk Admin)
+
+### 1. Dashboard Admin
+- Statistik pendaftar (total, per jalur, status)
+- Grafik pendaftar harian
+
+### 2. Manajemen Pendaftar
+- Daftar semua calon siswa dengan filter:
+  - Berdasarkan jalur pendaftaran
+  - Status (diterima, ditolak, menunggu)
+  - Rentang tanggal
+- Fitur pencarian berdasarkan nama/nomor pendaftaran
+- Detail data pendaftar lengkap dengan dokumen
+- Sistem penilaian otomatis berdasarkan:
+  - **Jalur Prestasi Akademik**: Ranking berdasarkan nilai rapor
+  - **Jalur Prestasi Non-Akademik**: Scoring berdasarkan tingkat prestasi
+  - **Jalur Afirmasi**: Verifikasi dokumen KIP
+- Input nilai manual oleh admin jika diperlukan
+- Update status penerimaan (diterima/ditolak)
+
+### 3. Pengelolaan Kuota
+- Setting kuota per jalur pendaftaran
+- Penentuan passing grade per jalur
+
+### 4. Generate Laporan
+- Laporan pendaftar per jalur
+- Daftar ranking penerimaan
+- Export data ke Excel/PDF
+
+### 5. Pengumuman
+- Generate halaman pengumuman otomatis
+- Management pengumuman (buka/tutup akses)
+
+## Halaman Pengumuman
+
+### 1. Form Pencarian
+- Input nomor pendaftaran dan nama
+- Tombol "Lihat Hasil"
+
+### 2. Tampilan Hasil
+- **Diterima**:
+  - Selamat kepada [Nama Siswa]
+  - Nomor Pendaftaran: [Nomor]
+  - Jalur: [Jalur Pendaftaran]
+  - Rangking: [Peringkat]
+  - Informasi kelengkapan administrasi
+
+- **Ditolak**:
+  - Maaf, [Nama Siswa] dengan nomor pendaftaran [Nomor] belum diterima
+  - Informasi alasan penolakan (opsional)
+  - Kontak untuk informasi lebih lanjut
+
+## Alur Proses PPDB
+
+1. Calon siswa mendaftar melalui frontend dan memilih jalur
+2. Sistem memberikan nomor pendaftaran unik
+3. Admin memverifikasi dokumen dan data
+4. Sistem melakukan ranking otomatis berdasarkan:
+   - Nilai rapor (jalur akademik)
+   - Tingkat prestasi (jalur non-akademik)
+   - Kelengkapan dokumen KIP (jalur afirmasi)
+5. Admin melakukan seleksi akhir berdasarkan kuota
+6. Hasil diumumkan melalui halaman pengumuman
+
+## Keamanan Sistem
+- Enkripsi password
+- Validasi form di frontend dan backend
+- Proteksi terhadap SQL injection dan XSS
+- Session management untuk admin dan siswa
+- Captcha untuk form pendaftaran
+
+## Desain Antarmuka
+- Responsive design (bisa diakses via mobile dan desktop)
+- Warna tema sesuai identitas sekolah
+- Navigasi yang intuitif dan user-friendly
+- Loading time yang optimal
+
+

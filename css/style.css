@@ -1,0 +1,86 @@
+:root {
+    --bs-primary: #FFEB3B; /* Softer Yellow (Amber 500) */
+    --bs-primary-rgb: 255, 235, 59;
+}
+
+.bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #FFC107; /* Slightly darker yellow for hover */
+    --bs-btn-hover-border-color: #FFC107;
+    --bs-btn-active-bg: #FFB300;
+    --bs-btn-active-border-color: #FFB300;
+    --bs-btn-disabled-bg: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+.homepage-background {
+            background-image: url('../assets/gerbang.jpeg'); /* User-provided background image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff; /* White text for better contrast on background image */
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7); /* Stronger shadow for readability */
+}
+
+.modern-navbar {
+    background-color: rgba(255, 255, 255, 0.9) !important; /* Ensure transparency is applied */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding-top: 0.3rem; /* Further reduce overall navbar padding */
+    padding-bottom: 0.3rem; /* Further reduce overall navbar padding */
+}
+
+.modern-navbar .navbar-brand {
+    color: #333 !important; /* Darker text for contrast */
+    font-size: 1.25rem; /* Slightly larger font for brand */
+    font-weight: bold;
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Vertically align items */
+}
+
+.navbar-logo {
+    height: 40px; /* Adjust logo height */
+    margin-right: 10px; /* Space between logo and text */
+}
+
+.modern-navbar .nav-link {
+    color: #333 !important; /* Darker text for contrast */
+    font-size: 1.05rem; /* Slightly larger font for links */
+    padding: 0.5rem 1rem; /* Adjust padding for tidiness and size */
+}
+
+.modern-navbar .nav-link:hover {
+    color: var(--bs-primary) !important; /* Yellow on hover */
+}
+
+body {
+    padding-top: 60px; /* Adjust for fixed navbar height */
+    overflow-y: scroll; /* Always show vertical scrollbar to prevent layout shift */
+}
+
+
+
+.footer {
+    position: relative; /* Changed from fixed to relative to avoid overlapping with content */
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    background-color: #f5f5f5;
+    margin-top: 20px; /* Add some space above the footer */
+}
+
+.min-vh-100 {
+    min-height: 100vh;
+}
+
+.student-photo {
+    width: 180px; /* Increased width */
+    height: 180px; /* Increased height */
+    object-fit: cover; /* Cover the area, crop if necessary */
+    border-radius: 5px; /* Slightly rounded corners for a softer square */
+    border: 2px solid var(--bs-primary); /* Yellow border */
+}
